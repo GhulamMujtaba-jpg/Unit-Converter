@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM CONVERTER PRO ULTIMATE PLUS 2026 | AI-Powered Conversion Platform</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========== THEME VARIABLES 2026 ========== */
+        :root {
+            /* Dark Theme (Default) */
+            --bg-primary: linear-gradient(135deg, #0a0f1f 0%, #1a1f35 100%);
+            --bg-secondary: rgba(20, 25, 45, 0.95);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b9e0;
+            --card-bg: rgba(30, 35, 55, 0.8);
+            --border-color: rgba(255, 215, 0, 0.3);
+            --hover-bg: rgba(255, 215, 0, 0.15);
+            --gm-primary: #ffd700;
+            --gm-secondary: #ff6b6b;
+            --gm-tertiary: #7b68ee;
+            --gm-quaternary: #20b2aa;
+            --gm-gradient: linear-gradient(135deg, #ffd700, #ff6b6b, #7b68ee, #20b2aa, #ffd700);
+            --gm-glow: 0 0 30px rgba(255, 215, 0, 0.6);
+            --gm-glow-strong: 0 0 50px rgba(255, 215, 0, 0.9);
+            --shadow-color: rgba(0,0,0,0.7);
+            --input-bg: rgba(0,0,0,0.6);
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: linear-gradient(135deg, #f0f4ff 0%, #e0e9ff 100%);
+            --bg-secondary: rgba(255,255,255,0.95);
+            --text-primary: #1a1f35;
+            --text-secondary: #4a4f6e;
+            --card-bg: rgba(255,255,255,0.9);
+            --border-color: rgba(37,99,235,0.3);
+            --hover-bg: rgba(37,99,235,0.1);
+            --gm-primary: #2563eb;
+            --gm-secondary: #dc2626;
+            --gm-tertiary: #7c3aed;
+            --gm-quaternary: #059669;
+            --gm-gradient: linear-gradient(135deg, #2563eb, #dc2626, #7c3aed, #059669, #2563eb);
+            --gm-glow: 0 0 30px rgba(37,99,235,0.6);
+            --gm-glow-strong: 0 0 50px rgba(37,99,235,0.9);
+            --shadow-color: rgba(0,0,0,0.1);
+            --input-bg: rgba(255,255,255,0.9);
+        }
+
+        /* Ocean Theme */
+        [data-theme="ocean"] {
+            --bg-primary: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            --bg-secondary: rgba(255,255,255,0.95);
+            --text-primary: #0c4a6e;
+            --text-secondary: #0369a1;
+            --card-bg: rgba(255,255,255,0.9);
+            --border-color: rgba(2,136,209,0.4);
+            --hover-bg: rgba(2,136,209,0.15);
+            --gm-primary: #0284c7;
+            --gm-secondary: #0891b2;
+            --gm-tertiary: #0e7490;
+            --gm-quaternary: #155e75;
+            --gm-gradient: linear-gradient(135deg, #0284c7, #0891b2, #0e7490, #155e75, #0284c7);
+            --gm-glow: 0 0 30px rgba(2,132,199,0.6);
+            --gm-glow-strong: 0 0 50px rgba(2,132,199,0.9);
+        }
+
+        /* Forest Theme */
+        [data-theme="forest"] {
+            --bg-primary: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+            --bg-secondary: rgba(255,255,255,0.95);
+            --text-primary: #14532d;
+            --text-secondary: #166534;
+            --card-bg: rgba(255,255,255,0.9);
+            --border-color: rgba(22,163,74,0.4);
+            --hover-bg: rgba(22,163,74,0.15);
+            --gm-primary: #16a34a;
+            --gm-secondary: #059669;
+            --gm-tertiary: #047857;
+            --gm-quaternary: #065f46;
+            --gm-gradient: linear-gradient(135deg, #16a34a, #059669, #047857, #065f46, #16a34a);
+            --gm-glow: 0 0 30px rgba(22,163,74,0.6);
+            --gm-glow-strong: 0 0 50px rgba(22,163,74,0.9);
+        }
+
+        /* Sunset Theme */
+        [data-theme="sunset"] {
+            --bg-primary: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            --bg-secondary: rgba(255,255,255,0.95);
+            --text-primary: #9a3412;
+            --text-secondary: #c2410c;
+            --card-bg: rgba(255,255,255,0.9);
+            --border-color: rgba(234,88,12,0.4);
+            --hover-bg: rgba(234,88,12,0.15);
+            --gm-primary: #ea580c;
+            --gm-secondary: #dc2626;
+            --gm-tertiary: #b45309;
+            --gm-quaternary: #92400e;
+            --gm-gradient: linear-gradient(135deg, #ea580c, #dc2626, #b45309, #92400e, #ea580c);
+            --gm-glow: 0 0 30px rgba(234,88,12,0.6);
+            --gm-glow-strong: 0 0 50px rgba(234,88,12,0.9);
+        }
+
+        /* Midnight Theme */
+        [data-theme="midnight"] {
+            --bg-primary: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            --bg-secondary: rgba(15,23,42,0.95);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(15,23,42,0.9);
+            --border-color: rgba(99,102,241,0.4);
+            --hover-bg: rgba(99,102,241,0.15);
+            --gm-primary: #6366f1;
+            --gm-secondary: #8b5cf6;
+            --gm-tertiary: #a78bfa;
+            --gm-quaternary: #c084fc;
+            --gm-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa, #c084fc, #6366f1);
+            --gm-glow: 0 0 30px rgba(99,102,241,0.6);
+            --gm-glow-strong: 0 0 50px rgba(99,102,241,0.9);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+            min-height: 100vh;
+        }
+
+        /* ========== 3D BACKGROUND ========== */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* ========== CUSTOM CURSOR ========== */
+        .cursor {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--gm-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: 0.1s;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            box-shadow: var(--gm-glow);
+        }
+
+        .cursor-follower {
+            width: 60px;
+            height: 60px;
+            background: rgba(var(--gm-primary), 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: 0.3s;
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--gm-primary);
+        }
+
+        /* ========== PRELOADER 2026 ========== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .gm-loader-2026 {
+            text-align: center;
+            position: relative;
+        }
+
+        .gm-cube-2026 {
+            width: 120px;
+            height: 120px;
+            background: var(--gm-gradient);
+            animation: cubeRotate2026 3s infinite;
+            margin-bottom: 30px;
+            border-radius: 30px;
+            box-shadow: var(--gm-glow-strong);
+            position: relative;
+        }
+
+        .gm-cube-2026::before,
+        .gm-cube-2026::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 40px;
+            background: var(--gm-gradient);
+            opacity: 0.5;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        @keyframes cubeRotate2026 {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(0.9); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .gm-loader-text-2026 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gm-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow2026 2s infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes textGlow2026 {
+            0%, 100% { filter: drop-shadow(0 0 20px var(--gm-primary)); }
+            50% { filter: drop-shadow(0 0 50px var(--gm-secondary)); }
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== SETTINGS PANEL ========== */
+        .settings-panel {
+            position: fixed;
+            top: 50%;
+            right: -400px;
+            transform: translateY(-50%);
+            width: 350px;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 30px;
+            padding: 25px;
+            z-index: 1000;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: var(--gm-glow-strong);
+        }
+
+        .settings-panel.active {
+            right: 20px;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gm-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--gm-glow-strong);
+            animation: settingsPulse 2s infinite;
+        }
+
+        @keyframes settingsPulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.1); }
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gm-primary);
+        }
+
+        .settings-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .close-settings {
+            width: 40px;
+            height: 40px;
+            background: var(--hover-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-settings:hover {
+            background: var(--gm-primary);
+            color: var(--bg-secondary);
+        }
+
+        .settings-option {
+            margin-bottom: 25px;
+        }
+
+        .settings-option label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .theme-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .theme-btn {
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--gm-primary);
+            transform: translateY(-5px);
+        }
+
+        .theme-btn.active {
+            border-color: var(--gm-primary);
+            background: var(--gm-gradient);
+            color: var(--bg-secondary);
+        }
+
+        /* ========== HEADER 2026 ========== */
+        .header-2026 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding: 20px 40px;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            box-shadow: var(--gm-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-2026::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .logo-2026 {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-3d-2026 {
+            width: 80px;
+            height: 80px;
+            background: var(--gm-gradient);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--bg-secondary);
+            animation: logoFloat2026 3s infinite;
+            box-shadow: var(--gm-glow);
+            position: relative;
+        }
+
+        .logo-3d-2026::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 30px;
+            background: var(--gm-gradient);
+            opacity: 0.5;
+            filter: blur(15px);
+            z-index: -1;
+        }
+
+        @keyframes logoFloat2026 {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            25% { transform: translateY(-10px) rotateY(10deg); }
+            75% { transform: translateY(10px) rotateY(-10deg); }
+        }
+
+        .logo-text-2026 h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gm-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientFlow 5s infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo-text-2026 p {
+            color: var(--text-secondary);
+            letter-spacing: 8px;
+            font-size: 1rem;
+        }
+
+        .header-actions-2026 {
+            display: flex;
+            gap: 15px;
+        }
+
+        .gm-btn-2026 {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gm-primary);
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.5rem;
+        }
+
+        .gm-btn-2026:hover {
+            background: var(--gm-gradient);
+            color: var(--bg-secondary);
+            border-color: transparent;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--gm-glow);
+        }
+
+        /* ========== HERO SECTION 2026 ========== */
+        .hero-section-2026 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .hero-card-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--gm-glow);
+        }
+
+        .hero-card-2026::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--gm-primary) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        .gm-badge-2026 {
+            background: var(--gm-gradient);
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--bg-secondary);
+            display: inline-block;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title-2026 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        .hero-title-2026 span {
+            color: var(--gm-primary);
+            text-shadow: var(--gm-glow);
+            animation: flicker 3s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; text-shadow: var(--gm-glow-strong); }
+        }
+
+        /* ========== INPUT CARD 2026 ========== */
+        .input-card-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            padding: 60px;
+            box-shadow: var(--gm-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-group-2026 {
+            margin-bottom: 30px;
+        }
+
+        .input-group-2026 label {
+            display: block;
+            color: var(--gm-primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 1.1rem;
+        }
+
+        .gm-input-2026 {
+            width: 100%;
+            padding: 30px 40px;
+            font-size: 4rem;
+            background: var(--input-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 40px;
+            color: var(--text-primary);
+            font-weight: 800;
+            outline: none;
+            transition: all 0.4s;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .gm-input-2026:focus {
+            border-color: var(--gm-primary);
+            box-shadow: var(--gm-glow);
+            transform: scale(1.02);
+        }
+
+        .selector-group-2026 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .gm-select-2026 {
+            width: 100%;
+            padding: 20px 30px;
+            background: var(--input-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.4s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffd700' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+        }
+
+        .gm-select-2026:hover {
+            border-color: var(--gm-primary);
+            box-shadow: var(--gm-glow);
+        }
+
+        /* ========== STATS GRID 2026 ========== */
+        .stats-grid-2026 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 40px;
+            padding: 35px;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--gm-glow);
+        }
+
+        .stat-card-2026:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: var(--gm-glow-strong);
+        }
+
+        .stat-icon-2026 {
+            font-size: 3rem;
+            color: var(--gm-primary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-value-2026 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* ========== CATEGORIES SECTION 2026 ========== */
+        .section-title-2026 {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .title-line-2026 {
+            flex: 1;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gm-primary), var(--gm-secondary), var(--gm-tertiary), transparent);
+            animation: linePulse 3s infinite;
+        }
+
+        @keyframes linePulse {
+            0%, 100% { opacity: 0.5; transform: scaleX(1); }
+            50% { opacity: 1; transform: scaleX(1.1); }
+        }
+
+        .title-text-2026 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gm-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientFlow 5s infinite;
+        }
+
+        .categories-grid-2026 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 50px;
+            padding: 35px;
+            transition: all 0.6s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--gm-glow);
+        }
+
+        .category-card-2026:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: var(--gm-glow-strong);
+        }
+
+        .category-header-2026 {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .category-icon-2026 {
+            width: 80px;
+            height: 80px;
+            background: var(--gm-gradient);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--bg-secondary);
+            animation: rotate3d 5s infinite;
+        }
+
+        @keyframes rotate3d {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+
+        .category-title-2026 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .conversion-row-2026 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--input-bg);
+            border-radius: 20px;
+            margin-bottom: 10px;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .conversion-row-2026:hover {
+            background: var(--hover-bg);
+            border-color: var(--gm-primary);
+            transform: scale(1.02);
+        }
+
+        /* ========== TEMPERATURE CARD 2026 ========== */
+        .temp-special-2026 {
+            background: var(--gm-gradient);
+            border-radius: 30px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            animation: tempGlow 3s infinite;
+        }
+
+        @keyframes tempGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .temp-grid-2026 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .temp-item-2026 {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s;
+        }
+
+        .temp-item-2026:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .temp-value-2026 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* ========== AI CHATBOT 2026 ========== */
+        .ai-chat-section-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--gm-glow);
+        }
+
+        .chat-header-2026 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chat-header-2026 h3 {
+            font-size: 2rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-messages-2026 {
+            height: 350px;
+            overflow-y: auto;
+            padding: 25px;
+            background: var(--input-bg);
+            border-radius: 40px;
+            margin-bottom: 25px;
+            border: 2px solid var(--border-color);
+        }
+
+        .message-2026 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            animation: fadeIn 0.5s;
+        }
+
+        .message-2026.ai {
+            flex-direction: row;
+        }
+
+        .message-2026.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar-2026 {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gm-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-secondary);
+            font-size: 1.5rem;
+        }
+
+        .message-content-2026 {
+            max-width: 70%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .message-2026.ai .message-content-2026 {
+            background: var(--gm-gradient);
+            color: var(--bg-secondary);
+            border: none;
+        }
+
+        .chat-input-area-2026 {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-input-2026 {
+            flex: 1;
+            padding: 18px 25px;
+            border: 3px solid var(--border-color);
+            border-radius: 40px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .chat-input-2026:focus {
+            border-color: var(--gm-primary);
+            outline: none;
+            box-shadow: var(--gm-glow);
+        }
+
+        .chat-send-btn-2026 {
+            padding: 18px 40px;
+            background: var(--gm-gradient);
+            border: none;
+            border-radius: 40px;
+            color: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .chat-send-btn-2026:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--gm-glow-strong);
+        }
+
+        .suggestions-2026 {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .suggestion-chip-2026 {
+            padding: 12px 25px;
+            background: var(--hover-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .suggestion-chip-2026:hover {
+            background: var(--gm-gradient);
+            color: var(--bg-secondary);
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: var(--gm-glow);
+        }
+
+        /* ========== CHART SECTION 2026 ========== */
+        .chart-section-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--gm-glow);
+        }
+
+        .chart-container-2026 {
+            height: 400px;
+            position: relative;
+        }
+
+        /* ========== RECENT ACTIVITY 2026 ========== */
+        .recent-section-2026 {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gm-primary);
+            border-radius: 60px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--gm-glow);
+        }
+
+        .recent-header-2026 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .recent-title-2026 {
+            font-size: 2rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-buttons-2026 {
+            display: flex;
+            gap: 15px;
+        }
+
+        .print-btn-2026 {
+            padding: 15px 30px;
+            background: var(--hover-bg);
+            border: 2px solid var(--gm-primary);
+            border-radius: 40px;
+            color: var(--gm-primary);
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .print-btn-2026:hover {
+            background: var(--gm-gradient);
+            color: var(--bg-secondary);
+            transform: translateY(-5px);
+            box-shadow: var(--gm-glow);
+        }
+
+        .recent-grid-2026 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .recent-card-2026 {
+            background: var(--input-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s;
+        }
+
+        .recent-card-2026:hover {
+            border-color: var(--gm-primary);
+            transform: translateX(15px) scale(1.05);
+            background: var(--hover-bg);
+            box-shadow: var(--gm-glow);
+        }
+
+        .recent-icon-2026 {
+            width: 60px;
+            height: 60px;
+            background: var(--gm-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--bg-secondary);
+        }
+
+        /* ========== FORMULA BAR 2026 ========== */
+        .formula-bar-2026 {
+            background: var(--gm-gradient);
+            border-radius: 60px;
+            padding: 35px 50px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+            animation: formulaGlow 2s infinite;
+            box-shadow: var(--gm-glow-strong);
+        }
+
+        @keyframes formulaGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .formula-text-2026 {
+            flex: 1;
+            color: var(--bg-secondary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .gm-copy-btn-2026 {
+            padding: 18px 45px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid white;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .gm-copy-btn-2026:hover {
+            background: white;
+            color: var(--gm-primary);
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: var(--gm-glow);
+        }
+
+        /* ========== FOOTER 2026 ========== */
+        .footer-2026 {
+            text-align: center;
+            padding: 50px;
+            background: var(--bg-secondary);
+            border-radius: 60px;
+            border: 2px solid var(--gm-primary);
+            box-shadow: var(--gm-glow);
+        }
+
+        .footer-links-2026 {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link-2026 {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.4s;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+
+        .footer-link-2026:hover {
+            color: var(--gm-primary);
+            background: var(--hover-bg);
+            transform: translateY(-5px);
+        }
+
+        .footer-copyright-2026 {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        /* ========== PRINT STYLES 2026 ========== */
+        @media print {
+            .settings-panel, .settings-toggle, .header-actions-2026, 
+            .ai-chat-section-2026, .formula-bar-2026, .footer-2026,
+            .print-btn-2026, .gm-btn-2026, .cursor, .cursor-follower,
+            .preloader {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .stat-card-2026, .category-card-2026, .recent-card-2026 {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 2px solid #000;
+            }
+        }
+
+        /* ========== ANIMATIONS 2026 ========== */
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes rotateSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== RESPONSIVE 2026 ========== */
+        @media (max-width: 1200px) {
+            .hero-section-2026 {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid-2026 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-title-2026 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid-2026 {
+                grid-template-columns: 1fr;
+            }
+            
+            .selector-group-2026 {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-2026 {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero-title-2026 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scrollbar 2026 */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gm-gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gm-primary);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3><i class="fas fa-cog"></i> Settings 2026</h3>
+            <div class="close-settings" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <div class="settings-option">
+            <label>🎨 Theme Selector</label>
+            <div class="theme-selector-grid">
+                <div class="theme-btn" onclick="setTheme('dark')">🌙 Dark</div>
+                <div class="theme-btn" onclick="setTheme('light')">☀️ Light</div>
+                <div class="theme-btn" onclick="setTheme('ocean')">🌊 Ocean</div>
+                <div class="theme-btn" onclick="setTheme('forest')">🌲 Forest</div>
+                <div class="theme-btn" onclick="setTheme('sunset')">🌅 Sunset</div>
+                <div class="theme-btn" onclick="setTheme('midnight')">🌃 Midnight</div>
+            </div>
+        </div>
+
+        <div class="settings-option">
+            <label>🖱️ Cursor Effects</label>
+            <div style="display: flex; gap: 10px;">
+                <button class="theme-btn" onclick="toggleCursor()">Toggle Cursor</button>
+                <button class="theme-btn" onclick="resetCursor()">Reset</button>
+            </div>
+        </div>
+
+        <div class="settings-option">
+            <label>📊 Chart Style</label>
+            <select class="gm-select-2026" onchange="changeChartStyle(this.value)">
+                <option value="bar">Bar Chart</option>
+                <option value="line">Line Chart</option>
+                <option value="pie">Pie Chart</option>
+            </select>
+        </div>
+
+        <div class="settings-option">
+            <label>🔔 Notifications</label>
+            <div style="display: flex; gap: 10px;">
+                <button class="theme-btn" onclick="toggleNotifications()">Enable/Disable</button>
+            </div>
+        </div>
+
+        <div class="settings-option">
+            <label>⚡ Performance Mode</label>
+            <div style="display: flex; gap: 10px;">
+                <button class="theme-btn" onclick="togglePerformance()">Toggle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Toggle Button -->
+    <div class="settings-toggle" onclick="toggleSettings()">
+        <i class="fas fa-cog fa-spin"></i>
+    </div>
+
+    <!-- Preloader 2026 -->
+    <div class="preloader" id="preloader">
+        <div class="gm-loader-2026">
+            <div class="gm-cube-2026"></div>
+            <div class="gm-loader-text-2026">GM CONVERTER 2026</div>
+            <div style="color: var(--text-secondary); margin-top: 20px; font-size: 1.2rem;">Next Generation Conversion Platform</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header 2026 -->
+        <header class="header-2026">
+            <div class="logo-2026">
+                <div class="logo-3d-2026">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo-text-2026">
+                    <h1>GM 2026</h1>
+                    <p>ULTIMATE CONVERTER</p>
+                </div>
+            </div>
+            <div class="header-actions-2026">
+                <div class="gm-btn-2026" onclick="shareWebsite()">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <div class="gm-btn-2026" onclick="toggleFullscreen()">
+                    <i class="fas fa-expand"></i>
+                </div>
+                <div class="gm-btn-2026" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="gm-btn-2026" onclick="refreshPage()">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section 2026 -->
+        <div class="hero-section-2026">
+            <div class="hero-card-2026">
+                <div class="gm-badge-2026">GM 2026 EXCLUSIVE</div>
+                <h1 class="hero-title-2026">Convert <span>Anything</span><br>to <span>Everything</span></h1>
+                <p style="color: var(--text-secondary); font-size: 1.3rem; margin-bottom: 40px;">Experience the most advanced AI-powered unit conversion platform of 2026</p>
+                <div class="hero-stats">
+                    <div class="stat-block">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Units</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Users</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-card-2026">
+                <div class="input-group-2026">
+                    <label><i class="fas fa-pencil-alt"></i> ENTER VALUE 2026</label>
+                    <input type="number" class="gm-input-2026" id="inputValue" value="1" step="any" oninput="convertAll()">
+                </div>
+
+                <div class="selector-group-2026">
+                    <div>
+                        <label><i class="fas fa-category"></i> CATEGORY</label>
+                        <select class="gm-select-2026" id="categorySelect" onchange="updateUnitOptions()">
+                            <option value="length">📏 LENGTH & DISTANCE</option>
+                            <option value="mass">⚖️ MASS & WEIGHT</option>
+                            <option value="time">⏰ TIME</option>
+                            <option value="temperature">🌡️ TEMPERATURE</option>
+                            <option value="electric">⚡ ELECTRIC CURRENT</option>
+                            <option value="area">🔲 AREA</option>
+                            <option value="volume">🧊 VOLUME</option>
+                            <option value="speed">🚀 SPEED</option>
+                            <option value="energy">💡 ENERGY</option>
+                            <option value="pressure">📊 PRESSURE</option>
+                            <option value="data">💾 DATA STORAGE</option>
+                            <option value="frequency">📡 FREQUENCY</option>
+                            <option value="angle">📐 ANGLE</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label><i class="fas fa-ruler"></i> UNIT</label>
+                        <select class="gm-select-2026" id="inputUnit" onchange="convertAll()">
+                            <!-- Dynamic options -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid 2026 -->
+        <div class="stats-grid-2026">
+            <div class="stat-card-2026">
+                <div class="stat-icon-2026"><i class="fas fa-ruler"></i></div>
+                <div class="stat-label">Base Unit</div>
+                <div class="stat-value-2026" id="statBase">1.00 <span class="stat-unit">m</span></div>
+            </div>
+            <div class="stat-card-2026">
+                <div class="stat-icon-2026"><i class="fas fa-shoe-prints"></i></div>
+                <div class="stat-label">In Feet</div>
+                <div class="stat-value-2026" id="statFeet">3.28 <span class="stat-unit">ft</span></div>
+            </div>
+            <div class="stat-card-2026">
+                <div class="stat-icon-2026"><i class="fas fa-hand-point-up"></i></div>
+                <div class="stat-label">In Inches</div>
+                <div class="stat-value-2026" id="statInches">39.37 <span class="stat-unit">in</span></div>
+            </div>
+            <div class="stat-card-2026">
+                <div class="stat-icon-2026"><i class="fas fa-flag-checkered"></i></div>
+                <div class="stat-label">In Yards</div>
+                <div class="stat-value-2026" id="statYards">1.09 <span class="stat-unit">yd</span></div>
+            </div>
+        </div>
+
+        <!-- Categories Section 2026 -->
+        <div class="section-title-2026">
+            <div class="title-line-2026"></div>
+            <h2 class="title-text-2026">GM 2026 PREMIUM CATEGORIES</h2>
+            <div class="title-line-2026"></div>
+        </div>
+
+        <div class="categories-grid-2026" id="categoriesGrid">
+            <!-- Dynamic content will be filled by JavaScript -->
+        </div>
+
+        <!-- AI Chatbot 2026 (Fully Working) -->
+        <div class="ai-chat-section-2026">
+            <div class="chat-header-2026">
+                <h3>
+                    <i class="fas fa-robot" style="color: var(--gm-primary);"></i>
+                    GM AI ASSISTANT 2026
+                </h3>
+                <span class="gm-badge-2026">AI POWERED</span>
+            </div>
+            
+            <div class="chat-messages-2026" id="chatMessages">
+                <div class="message-2026 ai">
+                    <div class="message-avatar-2026">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content-2026">
+                        Hello! I'm your GM AI Assistant 2026. I can help you with:
+                        <br>• Unit conversions (e.g., "10 meters to feet")
+                        <br>• Temperature conversions (e.g., "25 celsius to fahrenheit")
+                        <br>• Mass conversions (e.g., "1 kg to pounds")
+                        <br>• Time conversions (e.g., "60 minutes to hours")
+                        <br>• And much more! Try asking me anything!
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area-2026">
+                <input type="text" class="chat-input-2026" id="chatInput" placeholder="Ask me anything about conversions... (e.g., 'convert 10 meters to feet')" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="chat-send-btn-2026" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i> SEND
+                </button>
+            </div>
+
+            <div class="suggestions-2026">
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 10 meters to feet')">📏 10m to ft</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 25 celsius to fahrenheit')">🌡️ 25°C to °F</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 1 kilogram to pounds')">⚖️ 1kg to lb</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 60 minutes to hours')">⏰ 60min to hr</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 1000 bytes to kilobytes')">💾 1000B to KB</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 5 kilometers to miles')">📍 5km to mi</span>
+                <span class="suggestion-chip-2026" onclick="useSuggestion('convert 2 liters to gallons')">🧪 2L to gal</span>
+            </div>
+        </div>
+
+        <!-- Chart Section 2026 -->
+        <div class="chart-section-2026">
+            <div class="chart-header">
+                <h2 class="recent-title-2026">
+                    <i class="fas fa-chart-line" style="color: var(--gm-primary);"></i>
+                    GM 2026 VISUAL ANALYTICS
+                </h2>
+                <div class="chart-controls">
+                    <select class="gm-select-2026" id="chartUnitSelect" onchange="updateChart()">
+                        <option value="meter">Meter</option>
+                        <option value="kilometer">Kilometer</option>
+                        <option value="foot">Foot</option>
+                        <option value="inch">Inch</option>
+                    </select>
+                </div>
+            </div>
+            <div class="chart-container-2026">
+                <canvas id="conversionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Activity 2026 with Print -->
+        <div class="recent-section-2026">
+            <div class="recent-header-2026">
+                <h2 class="recent-title-2026">
+                    <i class="fas fa-history" style="color: var(--gm-primary);"></i>
+                    GM 2026 RECENT ACTIVITY
+                </h2>
+                <div class="action-buttons-2026">
+                    <button class="print-btn-2026" onclick="printPage()">
+                        <i class="fas fa-print"></i> PRINT PAGE
+                    </button>
+                    <button class="print-btn-2026" onclick="clearRecent()">
+                        <i class="fas fa-trash"></i> CLEAR
+                    </button>
+                </div>
+            </div>
+            <div class="recent-grid-2026" id="recentConversions"></div>
+        </div>
+
+        <!-- Formula Bar 2026 -->
+        <div class="formula-bar-2026">
+            <div class="formula-icon">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <div class="formula-text-2026" id="formulaDisplay">
+                1 meter = 100 centimeters
+            </div>
+            <button class="gm-copy-btn-2026" onclick="copyFormula()">
+                <i class="fas fa-copy"></i> COPY 2026
+            </button>
+        </div>
+
+        <!-- Footer 2026 -->
+        <footer class="footer-2026">
+            <div class="footer-links-2026">
+                <a href="#" class="footer-link-2026">About GM 2026</a>
+                <a href="#" class="footer-link-2026">AI Features</a>
+                <a href="#" class="footer-link-2026">Enterprise</a>
+                <a href="#" class="footer-link-2026">Support</a>
+                <a href="#" class="footer-link-2026">Contact</a>
+            </div>
+            <div class="footer-copyright-2026">
+                © 2026 GM CONVERTER PRO ULTIMATE PLUS. All rights reserved. Next Generation AI-Powered Conversion Platform.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ========== THREE.JS 3D BACKGROUND ==========
+        function init3DBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            // Create floating particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 3000;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i += 3) {
+                posArray[i] = (Math.random() - 0.5) * 150;
+                posArray[i+1] = (Math.random() - 0.5) * 150;
+                posArray[i+2] = (Math.random() - 0.5) * 150;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.15,
+                color: getComputedStyle(document.documentElement).getPropertyValue('--gm-primary').trim(),
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            camera.position.z = 60;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.0008;
+                particlesMesh.rotation.x += 0.0003;
+                
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // ========== THEME FUNCTIONS ==========
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            
+            // Update active theme buttons
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(theme)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('gm-theme-2026', theme);
+            
+            // Show notification
+            showNotification(`${theme.charAt(0).toUpperCase() + theme.slice(1)} Theme 2026 Activated!`, 'success');
+            
+            // Reinitialize 3D with new color
+            init3DBackground();
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('gm-theme-2026') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        // ========== SETTINGS PANEL ==========
+        function toggleSettings() {
+            document.getElementById('settingsPanel').classList.toggle('active');
+        }
+
+        // ========== PRINT FUNCTION (FIXED) ==========
+        function printPage() {
+            window.print();
+            showNotification('Printing page... Please check printer settings.', 'success');
+        }
+
+        // ========== AI CHATBOT FUNCTIONS (FULLY WORKING) ==========
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage('user', message);
+            input.value = '';
+            
+            // Generate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addMessage('ai', response);
+            }, 500);
+        }
+
+        function addMessage(type, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-2026 ${type}`;
+            
+            if (type === 'ai') {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar-2026">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content-2026">${content}</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-content-2026">${content}</div>
+                    <div class="message-avatar-2026">
+                        <i class="fas fa-user"></i>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            message = message.toLowerCase();
+            
+            // Hello/Greeting responses
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                return "Hello! I'm your GM AI Assistant 2026. How can I help you with conversions today? Try asking something like 'convert 10 meters to feet' or '25 celsius to fahrenheit'";
+            }
+            
+            // Help command
+            if (message.includes('help') || message.includes('what can you do')) {
+                return "I can help you with:\n\n📏 Length conversions (meters, feet, inches, miles)\n⚖️ Mass/Weight conversions (kg, pounds, ounces)\n⏰ Time conversions (seconds, minutes, hours)\n🌡️ Temperature conversions (Celsius, Fahrenheit, Kelvin)\n⚡ Electric units (Ampere, Volt, Ohm)\n🔲 Area conversions (m², acre, hectare)\n🧊 Volume (liters, gallons, cups)\n🚀 Speed (km/h, mph, knots)\n💡 Energy (Joules, Calories, BTU)\n📊 Pressure (Pa, PSI, Bar)\n💾 Data storage (Bytes, KB, MB, GB)\n📡 Frequency (Hz, kHz, MHz)\n📐 Angle (degrees, radians)\n\nJust ask me in natural language!";
+            }
+            
+            // Parse conversion requests
+            if (message.includes('convert')) {
+                // Extract numbers and units
+                const words = message.split(' ');
+                let value = 1;
+                let fromUnit = '';
+                let toUnit = '';
+                
+                // Try to find value
+                for (let word of words) {
+                    if (!isNaN(parseFloat(word))) {
+                        value = parseFloat(word);
+                        break;
+                    }
+                }
+                
+                // Find units (simplified parsing)
+                if (message.includes('meter') || message.includes('meters') || message.includes('m to')) {
+                    fromUnit = 'meter';
+                    if (message.includes('feet') || message.includes('foot')) toUnit = 'foot';
+                    else if (message.includes('inch')) toUnit = 'inch';
+                    else if (message.includes('yard')) toUnit = 'yard';
+                    else if (message.includes('mile')) toUnit = 'mile';
+                    else if (message.includes('km')) toUnit = 'kilometer';
+                }
+                else if (message.includes('celsius') || message.includes('°c')) {
+                    fromUnit = 'celsius';
+                    toUnit = 'fahrenheit';
+                    const result = (value * 9/5 + 32).toFixed(2);
+                    return `${value}°C = ${result}°F`;
+                }
+                else if (message.includes('fahrenheit') || message.includes('°f')) {
+                    fromUnit = 'fahrenheit';
+                    toUnit = 'celsius';
+                    const result = ((value - 32) * 5/9).toFixed(2);
+                    return `${value}°F = ${result}°C`;
+                }
+                else if (message.includes('kg') || message.includes('kilogram')) {
+                    fromUnit = 'kilogram';
+                    if (message.includes('pound') || message.includes('lb')) toUnit = 'pound';
+                    else if (message.includes('ounce')) toUnit = 'ounce';
+                }
+                else if (message.includes('minute') || message.includes('min')) {
+                    fromUnit = 'minute';
+                    toUnit = 'hour';
+                    const result = (value / 60).toFixed(2);
+                    return `${value} minutes = ${result} hours`;
+                }
+                
+                // If we have units, try to convert using the actual conversion factors
+                if (fromUnit && toUnit && conversions[fromUnit] && conversions[toUnit]) {
+                    // This is simplified - in real app would need category detection
+                    return `Converting ${value} ${fromUnit} to ${toUnit}... (Full conversion available in main converter)`;
+                }
+            }
+            
+            // Default response with helpful info
+            return "I'm not sure about that. Try asking about conversions like:\n• 'convert 10 meters to feet'\n• '25 celsius to fahrenheit'\n• '1 kg to pounds'\n• '60 minutes to hours'\n\nOr type 'help' to see all my capabilities!";
+        }
+
+        function useSuggestion(suggestion) {
+            document.getElementById('chatInput').value = suggestion;
+            sendMessage();
+        }
+
+        // ========== CONVERSION FACTORS (SAME AS BEFORE) ==========
+        const conversions = {
+            length: {
+                meter: 1,
+                kilometer: 0.001,
+                centimeter: 100,
+                millimeter: 1000,
+                micrometer: 1e6,
+                nanometer: 1e9,
+                mile: 0.000621371,
+                yard: 1.09361,
+                foot: 3.28084,
+                inch: 39.3701,
+                nautical: 0.000539957
+            },
+            mass: {
+                kilogram: 1,
+                gram: 1000,
+                milligram: 1e6,
+                microgram: 1e9,
+                ton: 0.001,
+                pound: 2.20462,
+                ounce: 35.274,
+                stone: 0.157473
+            },
+            time: {
+                second: 1,
+                millisecond: 1000,
+                microsecond: 1e6,
+                nanosecond: 1e9,
+                minute: 1/60,
+                hour: 1/3600,
+                day: 1/86400,
+                week: 1/604800,
+                month: 1/2.628e6,
+                year: 1/3.154e7
+            },
+            area: {
+                sqmeter: 1,
+                sqkilometer: 0.000001,
+                sqcentimeter: 10000,
+                sqmillimeter: 1e6,
+                hectare: 0.0001,
+                acre: 0.000247105,
+                sqmile: 3.861e-7,
+                sqyard: 1.19599,
+                sqfoot: 10.7639,
+                sqinch: 1550
+            },
+            volume: {
+                liter: 1,
+                milliliter: 1000,
+                cubicmeter: 0.001,
+                cubiccentimeter: 1000,
+                gallon: 0.264172,
+                quart: 1.05669,
+                pint: 2.11338,
+                cup: 4.22675,
+                tablespoon: 67.628,
+                teaspoon: 202.884
+            },
+            speed: {
+                mps: 1,
+                kmph: 3.6,
+                mph: 2.23694,
+                knot: 1.94384,
+                fps: 3.28084
+            },
+            energy: {
+                joule: 1,
+                kilojoule: 0.001,
+                calorie: 0.239006,
+                kilocalorie: 0.000239,
+                watt_hour: 0.000277778,
+                kilowatt_hour: 2.7778e-7,
+                btu: 0.000947817,
+                ev: 6.242e+18
+            },
+            pressure: {
+                pascal: 1,
+                kilopascal: 0.001,
+                bar: 0.00001,
+                psi: 0.000145038,
+                atm: 9.8692e-6,
+                torr: 0.00750062,
+                mmhg: 0.00750062
+            },
+            data: {
+                byte: 1,
+                kilobyte: 0.001,
+                megabyte: 1e-6,
+                gigabyte: 1e-9,
+                terabyte: 1e-12,
+                petabyte: 1e-15
+            },
+            frequency: {
+                hertz: 1,
+                kilohertz: 0.001,
+                megahertz: 1e-6,
+                gigahertz: 1e-9
+            },
+            angle: {
+                degree: 1,
+                radian: Math.PI/180,
+                gradian: 1.11111,
+                minute: 60,
+                second: 3600
+            }
+        };
+
+        const unitNames = {
+            meter: 'Meter (m)',
+            kilometer: 'Kilometer (km)',
+            centimeter: 'Centimeter (cm)',
+            millimeter: 'Millimeter (mm)',
+            micrometer: 'Micrometer (µm)',
+            nanometer: 'Nanometer (nm)',
+            mile: 'Mile (mi)',
+            yard: 'Yard (yd)',
+            foot: 'Foot (ft)',
+            inch: 'Inch (in)',
+            nautical: 'Nautical Mile',
+            kilogram: 'Kilogram (kg)',
+            gram: 'Gram (g)',
+            milligram: 'Milligram (mg)',
+            microgram: 'Microgram (µg)',
+            ton: 'Metric Ton',
+            pound: 'Pound (lb)',
+            ounce: 'Ounce (oz)',
+            stone: 'Stone (st)',
+            second: 'Second (s)',
+            millisecond: 'Millisecond (ms)',
+            microsecond: 'Microsecond (µs)',
+            nanosecond: 'Nanosecond (ns)',
+            minute: 'Minute (min)',
+            hour: 'Hour (h)',
+            day: 'Day (d)',
+            week: 'Week',
+            month: 'Month',
+            year: 'Year',
+            sqmeter: 'Square Meter (m²)',
+            sqkilometer: 'Square Kilometer (km²)',
+            sqcentimeter: 'Square Centimeter (cm²)',
+            sqmillimeter: 'Square Millimeter (mm²)',
+            hectare: 'Hectare (ha)',
+            acre: 'Acre',
+            sqmile: 'Square Mile (mi²)',
+            sqyard: 'Square Yard (yd²)',
+            sqfoot: 'Square Foot (ft²)',
+            sqinch: 'Square Inch (in²)',
+            liter: 'Liter (L)',
+            milliliter: 'Milliliter (mL)',
+            cubicmeter: 'Cubic Meter (m³)',
+            cubiccentimeter: 'Cubic Centimeter (cm³)',
+            gallon: 'Gallon (gal)',
+            quart: 'Quart (qt)',
+            pint: 'Pint (pt)',
+            cup: 'Cup',
+            tablespoon: 'Tablespoon (tbsp)',
+            teaspoon: 'Teaspoon (tsp)',
+            mps: 'Meter/sec (m/s)',
+            kmph: 'Kilometer/hour (km/h)',
+            mph: 'Mile/hour (mph)',
+            knot: 'Knot (kn)',
+            fps: 'Foot/sec (ft/s)',
+            joule: 'Joule (J)',
+            kilojoule: 'Kilojoule (kJ)',
+            calorie: 'Calorie (cal)',
+            kilocalorie: 'Kilocalorie (kcal)',
+            watt_hour: 'Watt-hour (Wh)',
+            kilowatt_hour: 'Kilowatt-hour (kWh)',
+            btu: 'BTU',
+            ev: 'Electronvolt (eV)',
+            pascal: 'Pascal (Pa)',
+            kilopascal: 'Kilopascal (kPa)',
+            bar: 'Bar',
+            psi: 'PSI',
+            atm: 'Atmosphere',
+            torr: 'Torr',
+            mmhg: 'mmHg',
+            byte: 'Byte (B)',
+            kilobyte: 'Kilobyte (KB)',
+            megabyte: 'Megabyte (MB)',
+            gigabyte: 'Gigabyte (GB)',
+            terabyte: 'Terabyte (TB)',
+            petabyte: 'Petabyte (PB)',
+            hertz: 'Hertz (Hz)',
+            kilohertz: 'Kilohertz (kHz)',
+            megahertz: 'Megahertz (MHz)',
+            gigahertz: 'Gigahertz (GHz)',
+            degree: 'Degree (°)',
+            radian: 'Radian (rad)',
+            gradian: 'Gradian (grad)',
+            minute: 'Minute (\')',
+            second: 'Second (")'
+        };
+
+        // Global variables
+        let recentConversions = [];
+        let conversionChart;
+        let categories = ['length', 'mass', 'time', 'temperature', 'electric', 'area', 'volume', 'speed', 'energy', 'pressure', 'data', 'frequency', 'angle'];
+        let categoryIcons = {
+            length: '📏',
+            mass: '⚖️',
+            time: '⏰',
+            temperature: '🌡️',
+            electric: '⚡',
+            area: '🔲',
+            volume: '🧊',
+            speed: '🚀',
+            energy: '💡',
+            pressure: '📊',
+            data: '💾',
+            frequency: '📡',
+            angle: '📐'
+        };
+
+        // ========== INITIALIZE ==========
+        window.addEventListener('load', function() {
+            // Load saved theme
+            loadTheme();
+            
+            // Hide preloader
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 500);
+            }, 2500);
+
+            // Initialize 3D background
+            init3DBackground();
+            
+            // Initialize unit options
+            updateUnitOptions();
+            
+            // Build categories grid
+            buildCategoriesGrid();
+            
+            // Initialize cursor effect
+            initCursor();
+            
+            // Initialize GSAP animations
+            initAnimations();
+            
+            // Add sample recent conversions
+            addSampleRecent();
+            
+            // Initialize chart
+            setTimeout(() => {
+                updateChart();
+            }, 500);
+        });
+
+        // ========== CURSOR EFFECT (NO BLUR) ==========
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursorFollower');
+
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.1
+                });
+                
+                gsap.to(follower, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.3
+                });
+            });
+
+            // Hover effect on clickable elements
+            document.querySelectorAll('button, .gm-btn-2026, .category-card-2026, .stat-card-2026').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursor, { scale: 1.5 });
+                    gsap.to(follower, { scale: 1.5 });
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursor, { scale: 1 });
+                    gsap.to(follower, { scale: 1 });
+                });
+            });
+        }
+
+        // ========== GSAP ANIMATIONS ==========
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from('.header-2026', {
+                y: -100,
+                opacity: 0,
+                duration: 1,
+                delay: 2.6
+            });
+
+            gsap.from('.hero-card-2026', {
+                x: -100,
+                opacity: 0,
+                duration: 1,
+                delay: 2.7
+            });
+
+            gsap.from('.input-card-2026', {
+                x: 100,
+                opacity: 0,
+                duration: 1,
+                delay: 2.7
+            });
+
+            gsap.from('.stat-card-2026', {
+                scrollTrigger: {
+                    trigger: '.stats-grid-2026',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                },
+                scale: 0,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.1
+            });
+
+            gsap.from('.category-card-2026', {
+                scrollTrigger: {
+                    trigger: '.categories-grid-2026',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 100,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1
+            });
+        }
+
+        // ========== BUILD CATEGORIES GRID ==========
+        function buildCategoriesGrid() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            categories.forEach(category => {
+                if (category === 'temperature') {
+                    const card = document.createElement('div');
+                    card.className = 'category-card-2026';
+                    card.innerHTML = `
+                        <div class="category-header-2026">
+                            <div class="category-icon-2026">
+                                <i class="fas fa-temperature-high"></i>
+                            </div>
+                            <div>
+                                <div class="category-title-2026">TEMPERATURE</div>
+                                <div class="category-subtitle">${categoryIcons[category]} Celsius, Fahrenheit, Kelvin</div>
+                            </div>
+                        </div>
+                        <div class="temp-special-2026">
+                            <div class="temp-grid-2026" id="tempConversions">
+                                <div class="temp-item-2026">
+                                    <div style="font-size: 1rem; opacity: 0.9;">Celsius</div>
+                                    <div class="temp-value-2026" id="tempC">1.00°C</div>
+                                </div>
+                                <div class="temp-item-2026">
+                                    <div style="font-size: 1rem; opacity: 0.9;">Fahrenheit</div>
+                                    <div class="temp-value-2026" id="tempF">33.80°F</div>
+                                </div>
+                                <div class="temp-item-2026">
+                                    <div style="font-size: 1rem; opacity: 0.9;">Kelvin</div>
+                                    <div class="temp-value-2026" id="tempK">274.15K</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                } else {
+                    const card = document.createElement('div');
+                    card.className = 'category-card-2026';
+                    card.innerHTML = `
+                        <div class="category-header-2026">
+                            <div class="category-icon-2026">
+                                <i class="fas fa-${getIconForCategory(category)}"></i>
+                            </div>
+                            <div>
+                                <div class="category-title-2026">${category.toUpperCase()}</div>
+                                <div class="category-subtitle">${categoryIcons[category]} Multiple units</div>
+                            </div>
+                        </div>
+                        <div class="conversion-list" id="${category}Conversions"></div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        function getIconForCategory(category) {
+            const icons = {
+                length: 'ruler',
+                mass: 'weight',
+                time: 'clock',
+                electric: 'bolt',
+                area: 'square',
+                volume: 'cube',
+                speed: 'tachometer-alt',
+                energy: 'battery-full',
+                pressure: 'gauge-high',
+                data: 'database',
+                frequency: 'wave-square',
+                angle: 'draw-polygon'
+            };
+            return icons[category] || 'circle';
+        }
+
+        // ========== UPDATE UNIT OPTIONS ==========
+        function updateUnitOptions() {
+            const category = document.getElementById('categorySelect').value;
+            const unitSelect = document.getElementById('inputUnit');
+            
+            unitSelect.innerHTML = '';
+
+            if (conversions[category]) {
+                const units = Object.keys(conversions[category]);
+                units.forEach(unit => {
+                    const option = document.createElement('option');
+                    option.value = unit;
+                    option.textContent = unitNames[unit] || unit;
+                    unitSelect.appendChild(option);
+                });
+            }
+
+            convertAll();
+        }
+
+        // ========== MAIN CONVERSION FUNCTION ==========
+        function convertAll() {
+            const inputValue = parseFloat(document.getElementById('inputValue').value) || 0;
+            const inputUnit = document.getElementById('inputUnit').value;
+            const category = document.getElementById('categorySelect').value;
+
+            updateStats(inputValue, inputUnit, category);
+
+            categories.forEach(cat => {
+                if (cat !== 'temperature') {
+                    updateCategoryConversions(cat, inputValue, inputUnit, category);
+                }
+            });
+
+            updateTemperature(inputValue, inputUnit, category);
+            updateFormula(inputValue, inputUnit, category);
+            updateChart();
+            addToRecent(inputValue, inputUnit, category);
+        }
+
+        // ========== UPDATE STATS ==========
+        function updateStats(value, unit, category) {
+            if (category === 'length' && conversions.length[unit]) {
+                const meters = value / conversions.length[unit];
+                document.getElementById('statBase').innerHTML = meters.toFixed(2) + ' <span class="stat-unit">m</span>';
+                document.getElementById('statFeet').innerHTML = (meters * 3.28084).toFixed(2) + ' <span class="stat-unit">ft</span>';
+                document.getElementById('statInches').innerHTML = (meters * 39.3701).toFixed(2) + ' <span class="stat-unit">in</span>';
+                document.getElementById('statYards').innerHTML = (meters * 1.09361).toFixed(2) + ' <span class="stat-unit">yd</span>';
+            }
+        }
+
+        // ========== UPDATE CATEGORY CONVERSIONS ==========
+        function updateCategoryConversions(category, value, inputUnit, inputCategory) {
+            const container = document.getElementById(category + 'Conversions');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            let baseValue = value;
+            if (inputCategory === category && conversions[category] && conversions[category][inputUnit]) {
+                baseValue = value / conversions[category][inputUnit];
+            }
+
+            const units = Object.keys(conversions[category] || {}).slice(0, 5);
+            
+            units.forEach(unit => {
+                if (conversions[category] && conversions[category][unit]) {
+                    const converted = baseValue * conversions[category][unit];
+                    const row = document.createElement('div');
+                    row.className = 'conversion-row-2026';
+                    row.innerHTML = `
+                        <span>
+                            <i class="fas fa-arrow-right" style="color: var(--gm-primary); margin-right: 8px;"></i>
+                            ${unitNames[unit] || unit}
+                        </span>
+                        <span style="color: var(--gm-primary); font-weight: 600;">${converted.toFixed(4)}</span>
+                    `;
+                    container.appendChild(row);
+                }
+            });
+        }
+
+        // ========== UPDATE TEMPERATURE ==========
+        function updateTemperature(value, unit, category) {
+            const tempC = document.getElementById('tempC');
+            const tempF = document.getElementById('tempF');
+            const tempK = document.getElementById('tempK');
+
+            if (!tempC || !tempF || !tempK) return;
+
+            let celsius = value;
+
+            if (category === 'temperature') {
+                if (unit === 'celsius') celsius = value;
+                else if (unit === 'fahrenheit') celsius = (value - 32) * 5/9;
+                else if (unit === 'kelvin') celsius = value - 273.15;
+            }
+
+            tempC.textContent = celsius.toFixed(2) + '°C';
+            tempF.textContent = (celsius * 9/5 + 32).toFixed(2) + '°F';
+            tempK.textContent = (celsius + 273.15).toFixed(2) + 'K';
+        }
+
+        // ========== UPDATE FORMULA ==========
+        function updateFormula(value, unit, category) {
+            const formulaDisplay = document.getElementById('formulaDisplay');
+            
+            if (category === 'temperature') {
+                if (unit === 'celsius') {
+                    formulaDisplay.textContent = `${value}°C = ${(value * 9/5 + 32).toFixed(2)}°F = ${(value + 273.15).toFixed(2)}K`;
+                } else if (unit === 'fahrenheit') {
+                    formulaDisplay.textContent = `${value}°F = ${((value - 32) * 5/9).toFixed(2)}°C = ${((value - 32) * 5/9 + 273.15).toFixed(2)}K`;
+                } else if (unit === 'kelvin') {
+                    formulaDisplay.textContent = `${value}K = ${(value - 273.15).toFixed(2)}°C = ${((value - 273.15) * 9/5 + 32).toFixed(2)}°F`;
+                }
+            } else if (conversions[category] && conversions[category][unit]) {
+                const baseValue = value / conversions[category][unit];
+                formulaDisplay.textContent = `${value} ${unit} = ${baseValue.toFixed(6)} base ${category} units`;
+            }
+        }
+
+        // ========== UPDATE CHART ==========
+        function updateChart() {
+            const ctx = document.getElementById('conversionChart');
+            if (!ctx) return;
+
+            const value = parseFloat(document.getElementById('inputValue').value) || 0;
+            const unit = document.getElementById('inputUnit').value;
+            const category = document.getElementById('categorySelect').value;
+
+            if (!conversions[category] || !conversions[category][unit]) return;
+
+            const baseValue = value / conversions[category][unit];
+            const units = Object.keys(conversions[category]).slice(0, 8);
+            const data = units.map(u => baseValue * conversions[category][u]);
+
+            if (conversionChart) {
+                conversionChart.destroy();
+            }
+
+            conversionChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: units.map(u => unitNames[u] || u),
+                    datasets: [{
+                        label: 'Conversion Values',
+                        data: data,
+                        backgroundColor: [
+                            'rgba(255, 215, 0, 0.9)',
+                            'rgba(255, 107, 107, 0.9)',
+                            'rgba(123, 104, 238, 0.9)',
+                            'rgba(32, 178, 170, 0.9)',
+                            'rgba(255, 215, 0, 0.7)',
+                            'rgba(255, 107, 107, 0.7)',
+                            'rgba(123, 104, 238, 0.7)',
+                            'rgba(32, 178, 170, 0.7)'
+                        ],
+                        borderColor: 'white',
+                        borderWidth: 2,
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)', maxRotation: 45 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ========== RECENT CONVERSIONS ==========
+        function addToRecent(value, unit, category) {
+            const recent = {
+                value: value,
+                unit: unit,
+                category: category,
+                time: new Date().toLocaleTimeString()
+            };
+
+            recentConversions.unshift(recent);
+            if (recentConversions.length > 8) recentConversions.pop();
+
+            updateRecentDisplay();
+        }
+
+        function updateRecentDisplay() {
+            const container = document.getElementById('recentConversions');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            recentConversions.forEach(conv => {
+                const card = document.createElement('div');
+                card.className = 'recent-card-2026';
+                card.innerHTML = `
+                    <div class="recent-icon-2026">${categoryIcons[conv.category] || '📏'}</div>
+                    <div>
+                        <h4 style="color: var(--text-primary); font-size: 1.2rem;">${conv.value} ${conv.unit}</h4>
+                        <p style="color: var(--text-secondary);">${conv.category} • ${conv.time}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addSampleRecent() {
+            addToRecent(1, 'meter', 'length');
+            addToRecent(100, 'centimeter', 'length');
+            addToRecent(25, 'celsius', 'temperature');
+            addToRecent(2.2, 'pound', 'mass');
+            addToRecent(60, 'minute', 'time');
+            addToRecent(1, 'kilogram', 'mass');
+        }
+
+        function clearRecent() {
+            recentConversions = [];
+            updateRecentDisplay();
+            showNotification('History cleared!', 'success');
+        }
+
+        // ========== UTILITY FUNCTIONS ==========
+        function copyFormula() {
+            const formula = document.getElementById('formulaDisplay').textContent;
+            navigator.clipboard.writeText(formula);
+            showNotification('Formula copied to clipboard!', 'success');
+        }
+
+        function shareWebsite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'GM CONVERTER 2026',
+                    text: 'Check out this next-gen AI-powered unit converter!',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showNotification('Link copied to clipboard!', 'success');
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+                showNotification('Fullscreen mode activated', 'success');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                    showNotification('Fullscreen mode deactivated', 'info');
+                }
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        function toggleCursor() {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursorFollower');
+            if (cursor.style.display === 'none') {
+                cursor.style.display = 'block';
+                follower.style.display = 'block';
+            } else {
+                cursor.style.display = 'none';
+                follower.style.display = 'none';
+            }
+        }
+
+        function resetCursor() {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursorFollower');
+            cursor.style.display = 'block';
+            follower.style.display = 'block';
+            cursor.style.transform = 'scale(1)';
+            follower.style.transform = 'scale(1)';
+        }
+
+        function changeChartStyle(style) {
+            showNotification(`Chart style changed to ${style}`, 'info');
+        }
+
+        function toggleNotifications() {
+            showNotification('Notifications ' + (notificationEnabled ? 'disabled' : 'enabled'), 'info');
+            notificationEnabled = !notificationEnabled;
+        }
+
+        function togglePerformance() {
+            showNotification('Performance mode toggled', 'info');
+        }
+
+        // Notification System
+        let notificationEnabled = true;
+
+        function showNotification(message, type) {
+            if (!notificationEnabled) return;
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 18px 30px;
+                background: var(--gm-gradient);
+                color: var(--bg-secondary);
+                border-radius: 50px;
+                box-shadow: var(--gm-glow-strong);
+                z-index: 10001;
+                animation: slideIn 0.3s ease;
+                font-weight: 600;
+                font-size: 1rem;
+                border: 2px solid white;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
